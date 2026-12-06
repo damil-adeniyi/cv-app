@@ -1,12 +1,7 @@
 import { useState } from 'react';
 
-function GeneralInfo() {
+function GeneralInfo({info, setInfo}) {
 	const [isEditing, setIsEditing] = useState(true);
-	const [info, setInfo] = useState({
-		name: '',
-		email: '',
-		phone: '',
-    });
     
     function handleSubmit (e) {
         e.preventDefault()
