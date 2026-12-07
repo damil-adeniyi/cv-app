@@ -1,3 +1,5 @@
+import '../styles/form.css';
+
 function Experience({ experience, setExperience }) {
 	function updateExp(id, updatedFields) {
 		setExperience(
@@ -10,8 +12,8 @@ function Experience({ experience, setExperience }) {
 	function handleAdd() {
 		setExperience([
 			...experience,
-            {
-                id: crypto.randomUUID(),
+			{
+				id: crypto.randomUUID(),
 				company: '',
 				position: '',
 				responsibilities: '',
@@ -27,7 +29,7 @@ function Experience({ experience, setExperience }) {
 	}
 
 	return (
-		<div>
+		<div className="form-section">
 			<h2>Experience</h2>
 			{experience.map((exp) =>
 				exp.isEditing ? (
@@ -53,7 +55,9 @@ function Experience({ experience, setExperience }) {
 							<input
 								type="text"
 								value={exp.position}
-								onChange={(e) => updateExp(exp.id, { position: e.target.value })}
+								onChange={(e) =>
+									updateExp(exp.id, { position: e.target.value })
+								}
 								required
 							/>
 						</label>
@@ -62,7 +66,9 @@ function Experience({ experience, setExperience }) {
 							Responsibilities:
 							<textarea
 								value={exp.responsibilities}
-								onChange={(e) => updateExp(exp.id, { responsibilities: e.target.value })}
+								onChange={(e) =>
+									updateExp(exp.id, { responsibilities: e.target.value })
+								}
 							/>
 						</label>
 
@@ -93,14 +99,16 @@ function Experience({ experience, setExperience }) {
 						</div>
 					</form>
 				) : (
-					<div key={exp.id}>
+					<div key={exp.id} className="submitted-card">
 						<p>
 							<strong>{exp.company}</strong>
 						</p>
-                            <p>{exp.position}</p>
-                            <p>{exp.responsibilities}</p>
-						<p>{exp.from} - {exp.until}</p>
-						<div>
+						<p>{exp.position}</p>
+						<p>{exp.responsibilities}</p>
+						<p>
+							{exp.from} - {exp.until}
+						</p>
+						<div className="button-group">
 							<button
 								type="button"
 								onClick={() => updateExp(exp.id, { isEditing: true })}
@@ -115,9 +123,11 @@ function Experience({ experience, setExperience }) {
 				),
 			)}
 
-			<button type="button" onClick={handleAdd}>
-				+ Add Experience
-			</button>
+			<div className="button-group">
+				<button type="button" onClick={handleAdd}>
+					+ Add Experience
+				</button>
+			</div>
 		</div>
 	);
 }

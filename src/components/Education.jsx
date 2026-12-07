@@ -1,3 +1,5 @@
+import '../styles/form.css';
+
 function Education({ education, setEducation }) {
 	function updateEdu(id, updatedFields) {
 		setEducation(
@@ -25,7 +27,7 @@ function Education({ education, setEducation }) {
 	}
 
 	return (
-		<div>
+		<div className="form-section">
 			<h2>Education</h2>
 			{education.map((edu) =>
 				edu.isEditing ? (
@@ -74,7 +76,7 @@ function Education({ education, setEducation }) {
 						</div>
 					</form>
 				) : (
-					<div key={edu.id}>
+					<div key={edu.id} className="submitted-card">
 						<p>
 							<strong>{edu.school}</strong>
 						</p>
@@ -95,9 +97,12 @@ function Education({ education, setEducation }) {
 				),
 			)}
 
-			<button type="button" onClick={handleAdd}>
+			<div className="button-group">
+				<button type="button" onClick={handleAdd}>
 				+ Add Education
 			</button>
+			</div>
+			
 		</div>
 	);
 }

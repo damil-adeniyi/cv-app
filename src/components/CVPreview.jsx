@@ -1,6 +1,8 @@
+import '../styles/CVPreview.css';
+
 function CVPreview({ info, education, experience }) {
 	return (
-		<div>
+		<div className="cv-document">
 			<header>
 				<p>{info.name}</p>
 				<p>{info.email}</p>
