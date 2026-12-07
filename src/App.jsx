@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import GeneralInfo from './components/GeneralInfo.jsx' 
 import CVPreview from './components/CVPreview.jsx'
+import Education from './components/Education.jsx'
 import './styles/App.css'
 
 function App() {
@@ -10,10 +11,13 @@ function App() {
 		phone: '',
     });
 
+  const [education, setEducation] = useState([])
+  
   return (
     <>
-      <CVPreview info={info}/>
       <GeneralInfo info={info} setInfo={setInfo} />
+      <CVPreview info={info} education={education}/>
+      <Education education={education} setEducation={setEducation} />
       <h2>Welcome to React</h2>
     </>
   )
