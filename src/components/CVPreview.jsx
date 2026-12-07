@@ -1,4 +1,4 @@
-function CVPreview({ info, education }) {
+function CVPreview({ info, education, experience }) {
 	return (
 		<div>
 			<header>
@@ -16,6 +16,20 @@ function CVPreview({ info, education }) {
 						</p>
 						<p>{edu.title}</p>
 						<p>{edu.date}</p>
+					</div>
+				))}
+            </section>
+            
+            <section>
+				<h2>Experience</h2>
+				{experience.map((exp) => (
+					<div key={exp.id}>
+						<p>
+							<strong>{exp.company}</strong>
+						</p>
+                        <p>{exp.position}</p>
+                        <p>{exp.responsibilities}</p>
+						<p>{exp.from} - {exp.until}</p>
 					</div>
 				))}
 			</section>
